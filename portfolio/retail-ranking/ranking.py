@@ -69,13 +69,13 @@ class Engine:
         return [self.ids[i] for i in np.argsort(-scores, kind='stable')[:k] if np.isfinite(scores[i])]
 
 
-def evaluate(engine, events, cutoff=20, k=10):
+def evaluate(engine, events, cutoff=20, k=10, modes=('popular','content','factors','hybrid')):
     targets = defaultdict(set)
     for day, u, item, weight in events:
         if day >= cutoff and weight >= 3 and item in engine.idx:
             targets[u].add(item)
     results = {}
-    for mode in ('popular', 'content', 'factors', 'hybrid'):
+    for mode in modes:
         out = {}
         for cohort in ('warm', 'cold'):
             scores, covered = [], set()
